@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yılbaşı tombalası</title>
+<meta name="claude:search" content="Sanal parayla oynanan tombala (Turkish bingo, lotto, housie) masası. Oyuncular eklenir, kart satılır, 1-90 arası sayılar çekilir; 1. çinko, 2. çinko ve tombala ödülleri cüzdanlara dağıtılır. Bakiye, kazananlar ve hesap hareketleri listelenir. Kırmızı masa örtüsü, ahşap tombala taşı ve krem kartlar.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{--red:#a50f26;--deep:#6f0717;--cream:#fff3d9;--ink:#33070f;--gold:#ffc83d;--line:#e3cfa4}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color-scheme:light;background:var(--red);color:#fff;font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Rubik,sans-serif;line-height:1.05;margin:0;font-weight:800}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:30px}h3{font-size:20px}
+p{margin:0}
+.band{padding:28px max(4vw,16px)}.in{max-width:1240px;margin:auto}
+.cloth{background:var(--red) repeating-linear-gradient(45deg,#0000 0 28px,#8d0b1f55 28px 56px)}
+.pale{background:var(--cream);color:var(--ink)}.dark{background:var(--deep)}
+header{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between;margin-bottom:20px}
+button,input,select{font:inherit;min-height:44px;border-radius:10px;border:2px solid var(--ink);padding:6px 14px;color:var(--ink);background:#fff}
+input,select{width:100%}
+button{font-weight:700;cursor:pointer}
+button.go{background:var(--gold);font-size:19px;min-height:56px;width:100%}
+button.sm{padding:4px 12px}
+button:disabled,input:disabled,select:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #1b6fff;outline-offset:2px}
+#msg{background:var(--gold);color:var(--ink);padding:10px 16px;font-weight:500;text-align:center;position:sticky;top:0;z-index:5}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:center}
+#keg{display:block;width:min(100%,290px);margin:auto}
+#keg text{font-family:"Baloo 2",Rubik,sans-serif;font-weight:800}
+.acts{display:grid;gap:10px;margin-top:12px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.acts .row>*{flex:1 1 120px}
+.panel{background:var(--cream);color:var(--ink);border-radius:18px;padding:18px;box-shadow:0 8px 0 var(--deep)}
+#board{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+#board i{font-style:normal;font-weight:700;text-align:center;aspect-ratio:1.25;display:grid;place-items:center;border-radius:8px;background:#f3e0b6;color:#76582c;font-size:clamp(13px,1.7vw,18px)}
+#board i.on{background:var(--red);color:#fff}#board i.last{background:var(--gold);color:var(--ink);outline:3px solid var(--ink)}
+#prizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+#prizes div{border-top:3px solid var(--ink);padding-top:6px;font-size:14px;overflow-wrap:anywhere}
+#prizes b{display:block;font:800 23px/1.1 "Baloo 2",Rubik,sans-serif}#prizes .won{border-color:var(--red)}#prizes .won em{font-style:normal;font-weight:700;color:var(--red)}
+.set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.set .w{grid-column:1/-1}
+label{font-size:14px;font-weight:500;display:block}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;grid-column:1/-1}
+.head{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.head label{display:flex;gap:8px;align-items:center;white-space:nowrap}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.card{background:var(--cream);color:var(--ink);border-radius:12px;padding:10px;box-shadow:0 5px 0 #3e030c}
+.card.win{outline:4px solid var(--gold)}
+.card p{display:flex;justify-content:space-between;gap:8px;font-weight:700;margin-bottom:6px}.card p span:first-child{overflow-wrap:anywhere}.card p span+span{font-weight:500;font-size:14px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border:2px solid var(--ink);gap:1px;background:var(--ink)}
+.grid i{font-style:normal;font-weight:700;aspect-ratio:.9;display:grid;place-items:center;background:#fffaf0;font-size:16px}
+.grid i.x{background:#d58c97}.grid i.on{background:var(--red);color:#fff}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+#players{list-style:none;padding:0;margin:0}
+#players li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+#players b{font-size:18px;overflow-wrap:anywhere}#players .bal{font:800 24px/1 "Baloo 2",Rubik,sans-serif;white-space:nowrap;justify-self:end}
+.step{display:flex;gap:6px;align-items:center}.step button{width:44px;padding:0}.step span{min-width:64px;text-align:center}
+#players li>.sm{justify-self:end}
+#addf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:14px}
+.list{list-style:none;padding:0;margin:0;max-height:440px;overflow:auto}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.dark .list li{border-color:#ffffff33}.list b{overflow-wrap:anywhere}.list strong{white-space:nowrap}.list small{font-size:14px;grid-column:1/-1;opacity:.85}
+.none{padding:16px 0}
+dialog{border:0;border-radius:18px;padding:22px;width:min(420px,calc(100vw - 32px));background:var(--cream);color:var(--ink)}
+dialog::backdrop{background:#2b0209cc}dialog form{display:grid;gap:12px}
+.pick{display:flex;gap:10px;align-items:center;font-size:17px;min-height:44px}.pick input{width:24px;min-height:24px;flex:none}
+@media(max-width:760px){.hero,.cols{grid-template-columns:minmax(0,1fr)}#keg{width:210px}}
+</style></head><body>
+<div id="msg" role="status" hidden></div>
+<section class="band cloth"><div class="in">
+<header><h1>Yılbaşı tombalası</h1><p id="stat">Bağlanıyor…</p></header>
+<div class="hero">
+ <div>
+  <svg id="keg" viewBox="0 0 300 270" role="img" aria-label="Çekilen taş">
+   <defs><linearGradient id="w" x1="0" x2="1"><stop offset="0" stop-color="#e9b263"/><stop offset="1" stop-color="#9c5a22"/></linearGradient></defs>
+   <ellipse cx="160" cy="246" rx="122" ry="18" fill="#5a0412"/>
+   <path d="M42 92C24 140 28 190 50 224 90 256 210 256 250 224 272 190 276 140 258 92Z" fill="url(#w)"/>
+   <path d="M34 128Q150 190 266 128M35 182Q150 244 265 182" fill="none" stroke="#7a4115" stroke-width="6"/>
+   <ellipse cx="150" cy="92" rx="110" ry="76" fill="#c98a43"/><ellipse cx="150" cy="88" rx="104" ry="70" fill="#ffe2a8"/>
+   <ellipse cx="150" cy="88" rx="86" ry="56" fill="none" stroke="#a50f26" stroke-width="4"/>
+   <text id="num" x="150" y="119" text-anchor="middle" font-size="88" fill="#a50f26">?</text>
+  </svg>
+  <div class="acts">
+   <button class="go" id="main" disabled>Oyunu başlat</button>
+   <div class="row" id="play" hidden><button id="auto">Otomatik çek</button><select id="speed" aria-label="Çekiliş hızı"><option value="3">3 saniyede bir</option><option value="5" selected>5 saniyede bir</option><option value="8">8 saniyede bir</option></select></div>
+   <div class="row"><button id="undo" disabled>Geri al</button><button id="voice" aria-pressed="false">Sesli oku: kapalı</button><button id="cancel" hidden>Oyunu iptal et</button></div>
+  </div>
+ </div>
+ <div class="panel">
+  <div id="setup"><h2>Oyun ayarları</h2><div class="set">
+   <label class="w">Kartlar<select id="mode"><option value="app">Uygulama dağıtsın, kazananı kendi bulsun</option><option value="paper">Elimizde kâğıt kart var, kazananı ben seçeyim</option></select></label>
+   <label>Kart fiyatı (₺)<input id="price" type="number" inputmode="numeric" min="0"></label>
+   <label>Başlangıç parası (₺)<input id="start" type="number" inputmode="numeric" min="0"></label>
+   <div class="three"><label>1. çinko %<input id="s0" type="number" inputmode="numeric" min="0" max="100"></label><label>2. çinko %<input id="s1" type="number" inputmode="numeric" min="0" max="100"></label><label>Tombala %<input id="s2" type="number" disabled></label></div>
+  </div></div>
+  <div id="board" hidden></div>
+  <div id="prizes"></div>
+ </div>
+</div></div></section>
+<section class="band dark" id="cardsec" hidden><div class="in"><div class="head"><h2>Kartlar</h2><label>Göster <select id="filter"></select></label></div><div id="cards"></div></div></section>
+<section class="band pale"><div class="in cols">
+ <div><div class="head"><h2>Oyuncular ve cüzdanlar</h2></div>
+  <form id="addf"><input id="name" maxlength="30" placeholder="Oyuncu adı" aria-label="Oyuncu adı" autocomplete="off"><button>Ekle</button></form>
+  <ul id="players"></ul></div>
+ <div><div class="head"><h2>Kazananlar listesi</h2><button class="sm" id="copy">Listeyi kopyala</button></div><ul class="list" id="wins"></ul></div>
+</div></section>
+<section class="band dark"><div class="in"><div class="head"><h2>Hesap hareketleri</h2><button class="sm" id="reset">Her şeyi sıfırla</button></div><ul class="list" id="log"></ul>
+<p style="margin-top:20px;font-size:14px">Buradaki para sanaldır, gerçek para karşılığı yoktur.</p></div></section>
+<dialog id="dlg"><form id="df" method="dialog"></form></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const tl=n=>Number(n).toLocaleString('tr-TR')+' ₺',P=['1. çinko','2. çinko','Tombala'];
+const clone=o=>JSON.parse(JSON.stringify(o)),uid=()=>Date.now().toString(36)+rnd(1e6).toString(36);
+function rnd(n){const a=new Uint32Array(1),m=Math.floor(2**32/n)*n;do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n}
+const fresh=()=>({rev:'',set:{mode:'app',price:100,start:1000,s0:20,s1:30},no:0,players:[],game:null,wins:[],log:[]});
+let S=fresh(),ready=false,db=null,local=false,good=null,busy=false,dirty=false,undo=[],timer=0,voice=false,filter='',mt=0;
+const sent=new Set();
+
+function say(t,ms=6000){$('msg').textContent=t;$('msg').hidden=!t;clearTimeout(mt);if(t&&ms)mt=setTimeout(()=>$('msg').hidden=true,ms)}
+/* --- kayıt --- */
+async function flush(){
+ if(busy||!dirty)return;busy=true;dirty=false;const d=clone(S);sent.add(d.rev);
+ try{
+  if(local)localStorage.setItem('tombala',JSON.stringify(d));
+  else try{await db.doc('game/current').set(d)}catch(e){await new Promise(r=>setTimeout(r,2000));await db.doc('game/current').set(d)}
+  good=d;
+ }catch(e){
+  stopAuto();dirty=false;undo=[];if(good)S=clone(good);else S=fresh();
+  say('Kaydedilemedi, son işlem geri alındı. Bağlantını kontrol et; oyunu yalnızca sayfanın sahibi ve düzenleyenler yönetebilir.',12000);render();
+ }
+ busy=false;if(dirty)flush();
+}
+function act(fn){if(!ready)return;const before=clone(S);if(fn()===false){S=before;render();return}
+ undo.push(before);if(undo.length>100)undo.shift();S.rev=uid();dirty=true;render();flush()}
+function goLocal(){if(ready)return;local=true;try{const d=JSON.parse(localStorage.getItem('tombala'));if(d)S=d}catch(e){}
+ good=clone(S);ready=true;say('Ortak kayda bağlanılamadı. Liste şimdilik yalnızca bu cihazda tutuluyor.',0);render()}
+async function connect(){
+ const t=setTimeout(goLocal,12000);
+ try{const d=window.claude?.use?await claude.use('db'):null;if(local)return;if(!d){clearTimeout(t);return goLocal()}
+  db=d;db.doc('game/current').onSnapshot(s=>{
+   if(local||(!s.exists&&s.metadata?.fromCache))return;clearTimeout(t);
+   const d=s.exists?clone(s.data()):null;
+   if(!ready){if(d)S=d;good=clone(S);ready=true;render();return}
+   if(!d||sent.has(d.rev)||busy||dirty)return;
+   stopAuto();undo=[];S=d;good=clone(d);render();
+  },()=>{clearTimeout(t);if(!ready)goLocal();else say('Canlı bağlantı koptu. Sayfayı yenile.',0)});
+ }catch(e){clearTimeout(t);goLocal()}
+}
+/* --- oyun --- */
+const who=id=>S.players.find(p=>p.id===id);
+function pay(p,amt,why){p.bal+=amt;S.log.unshift({t:Date.now(),n:p.name,a:amt,w:why,b:p.bal});S.log.length=Math.min(S.log.length,400)}
+function makeCard(){let r;do r=[0,1,2].map(()=>{const c=[0,1,2,3,4,5,6,7,8];for(let i=8;i;i--){const j=rnd(i+1);[c[i],c[j]]=[c[j],c[i]]}return c.slice(0,5)});
+ while(new Set(r.flat()).size<9);
+ const n=Array(27).fill(0);
+ for(let c=0;c<9;c++){const lo=c?c*10:1,hi=c===8?90:c*10+9,rows=[0,1,2].filter(i=>r[i].includes(c)),v=new Set;
+  while(v.size<rows.length)v.add(lo+rnd(hi-lo+1));[...v].sort((a,b)=>a-b).forEach((x,i)=>n[rows[i]*9+c]=x)}
+ return n}
+const rowsDone=(n,on)=>[0,1,2].filter(r=>n.slice(r*9,r*9+9).every(x=>!x||on.has(x))).length;
+function split(pot){const a=Math.floor(pot*S.set.s0/100),b=Math.floor(pot*S.set.s1/100);return[a,b,pot-a-b]}
+const buyers=()=>S.players.filter(p=>p.k>0);
+function start(){
+ const b=buyers();if(b.length<2){say('Başlamak için kartı olan en az iki oyuncu gerekli.');return}
+ const poor=b.filter(p=>p.bal<p.k*S.set.price);if(poor.length){say('Parası yetmiyor: '+poor.map(p=>p.name).join(', ')+'. Kart sayısını azalt ya da cüzdana para ekle.');return}
+ act(()=>{S.no++;const buys=b.map(p=>({id:p.id,k:p.k,a:p.k*S.set.price})),pot=buys.reduce((s,x)=>s+x.a,0);
+  buys.forEach(x=>pay(who(x.id),-x.a,`${S.no}. oyun, ${x.k} kart`));
+  const cards=[];if(S.set.mode==='app')b.forEach(p=>{for(let i=0;i<p.k;i++)cards.push({p:p.id,i:i+1,n:makeCard()})});
+  S.game={mode:S.set.mode,buys,pot,share:split(pot),cards,drawn:[],won:[null,null,null],done:false}});
+}
+function award(i,ids){const g=S.game,amt=g.share[i],each=Math.floor(amt/ids.length);let rest=amt-each*ids.length;
+ const list=ids.map(id=>{const p=who(id),a=each+(rest-->0?1:0);pay(p,a,`${S.no}. oyun, ${P[i]}`);return{id,n:p.name,a}});
+ g.won[i]=list;list.forEach(x=>S.wins.unshift({g:S.no,p:P[i],n:x.n,a:x.a,t:Date.now()}));S.wins.length=Math.min(S.wins.length,500);
+ if(i===2){g.done=true;stopAuto()}
+ say(`${P[i]}! ${list.map(x=>x.n+' '+tl(x.a)).join(', ')}`,9000);return P[i]+'! '+list.map(x=>x.n).join(', ')}
+function draw(){const g=S.game;if(!g||g.done||g.drawn.length>=90){stopAuto();return}
+ act(()=>{const left=[];for(let i=1;i<=90;i++)if(!g.drawn.includes(i))left.push(i);
+  const x=left[rnd(left.length)];g.drawn.push(x);let t=String(x);
+  if(g.mode==='app'){const on=new Set(g.drawn);
+   for(let i=0;i<3;i++)if(!g.won[i]){const w=[...new Set(g.cards.filter(c=>rowsDone(c.n,on)>i).map(c=>c.p))];if(w.length)t+='. '+award(i,w);else break}}
+  speak(t)})}
+function speak(t){if(!voice||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';speechSynthesis.speak(u)}catch(e){}}
+function stopAuto(){clearInterval(timer);timer=0;$('auto').textContent='Otomatik çek'}
+function startAuto(){clearInterval(timer);timer=setInterval(draw,$('speed').value*1000);$('auto').textContent='Durdur'}
+/* --- pencere --- */
+function ask(html,ok,fn){$('df').innerHTML=html+`<div class="row"><button value="ok" style="background:var(--gold)">${ok}</button><button value="no" type="button" id="dno">Vazgeç</button></div>`;
+ $('dno').onclick=()=>$('dlg').close();$('df').onsubmit=e=>{e.preventDefault();if(fn(e.submitter)!==false)$('dlg').close()};$('dlg').showModal()}
+function askAward(i){stopAuto();ask(`<h2>${P[i]} kimin?</h2><p>Ödül ${tl(S.game.share[i])}. Birden çok kişi seçersen eşit bölünür.</p>`+S.game.buys.map(x=>`<label class="pick"><input type="checkbox" value="${esc(x.id)}">${esc(who(x.id)?.name||'')}</label>`).join(''),'Ödülü ver',()=>{
+ const ids=[...$('df').querySelectorAll('input:checked')].map(x=>x.value);if(!ids.length)return false;act(()=>{speak(award(i,ids))})})}
+function editPlayer(id){const p=who(id),inGame=S.game&&S.game.buys.some(x=>x.id===id);
+ ask(`<h2>${esc(p.name)}</h2><label>Ad<input id="en" maxlength="30" value="${esc(p.name)}"></label><label>Cüzdana ekle (düşmek için eksi yaz, ₺)<input id="ea" type="number" step="1" value="0"></label>${inGame?'<p>Oyundaki oyuncu, oyun kapanmadan silinemez.</p>':'<button value="del">Oyuncuyu sil</button>'}`,'Kaydet',b=>{
+ if(b?.value==='del'){act(()=>{S.players=S.players.filter(x=>x.id!==id)});return}
+ const n=$('en').value.trim(),a=Math.trunc(+$('ea').value||0);if(!n)return false;
+ if(p.bal+a<0){$('ea').setCustomValidity('Bakiye sıfırın altına inemez');$('ea').reportValidity();$('ea').oninput=()=>$('ea').setCustomValidity('');return false}
+ act(()=>{const q=who(id);q.name=n;if(a)pay(q,a,a>0?'Para eklendi':'Para düşüldü')})});
+}
+/* --- ekran --- */
+function render(){
+ const g=S.game,on=new Set(g?g.drawn:[]),last=g&&g.drawn[g.drawn.length-1];
+ $('stat').textContent=!ready?'Bağlanıyor…':g?`${S.no}. oyun${g.done?' bitti':''}, ${g.drawn.length} taş çekildi`:S.no?`${S.no} oyun oynandı`:'İlk oyuna hazır';
+ $('num').textContent=last||'?';$('keg').setAttribute('aria-label',last?'Son taş '+last:'Henüz taş çekilmedi');
+ $('setup').hidden=!!g;$('board').hidden=!g;$('play').hidden=!g||g.done;$('cancel').hidden=!g||g.done;
+ $('main').disabled=!ready||(g&&!g.done&&g.drawn.length>=90);$('main').textContent=!g?'Oyunu başlat':g.done?'Yeni oyun hazırla':'Taş çek';
+ $('undo').disabled=!undo.length;
+ for(const k of['mode','price','start','s0','s1'])if(document.activeElement!==$(k))$(k).value=S.set[k];
+ for(const k of['mode','price','start','s0','s1'])$(k).disabled=!ready;
+ $('s2').value=100-S.set.s0-S.set.s1;
+ $('board').innerHTML=Array.from({length:90},(_,i)=>`<i class="${on.has(i+1)?'on':''}${last===i+1?' last':''}">${i+1}</i>`).join('');
+ const sh=g?g.share:split(buyers().reduce((s,p)=>s+p.k*S.set.price,0));
+ $('prizes').innerHTML=P.map((n,i)=>{const w=g&&g.won[i];return`<div class="${w?'won':''}">${n}<b>${tl(sh[i])}</b>${w?`<em>${w.map(x=>esc(x.n)).join(', ')}</em>`:g&&g.mode==='paper'?`<button class="sm" data-aw="${i}">Ver</button>`:''}</div>`}).join('');
+ $('cardsec').hidden=!g||!g.cards.length;
+ if(g&&g.cards.length){const ids=g.buys.map(x=>x.id);if(!ids.includes(filter))filter='';
+  $('filter').innerHTML='<option value="">Herkes</option>'+ids.map(i=>`<option value="${esc(i)}"${i===filter?' selected':''}>${esc(who(i)?.name||'')}</option>`).join('');
+  $('cards').innerHTML=g.cards.filter(c=>!filter||c.p===filter).map(c=>{const r=rowsDone(c.n,on),k=c.n.filter(x=>x&&!on.has(x)).length;
+   return`<div class="card${r===3?' win':''}"><p><span>${esc(who(c.p)?.name||'')}, kart ${Number(c.i)}</span><span>${r===3?'Tombala':r?r+'. çinko, '+k+' kaldı':k+' kaldı'}</span></p><div class="grid">${c.n.map(x=>`<i class="${x?on.has(x)?'on':'':'x'}">${x?Number(x):''}</i>`).join('')}</div></div>`}).join('')}
+ $('players').innerHTML=[...S.players].sort((a,b)=>b.bal-a.bal).map(p=>`<li><b>${esc(p.name)}</b><span class="bal">${tl(p.bal)}</span><div class="step">${g?`<span>${Number((g.buys.find(x=>x.id===p.id)||{k:0}).k)} kart oyunda</span>`:`<button data-k="-1" data-id="${esc(p.id)}" aria-label="Kart azalt">−</button><span>${Number(p.k)} kart</span><button data-k="1" data-id="${esc(p.id)}" aria-label="Kart artır">+</button>`}</div><button class="sm" data-ed="${esc(p.id)}">Düzenle</button></li>`).join('')||`<li class="none">Masada henüz kimse yok. Adları ekle; herkes ${tl(S.set.start)} ile başlar.</li>`;
+ const hm=t=>new Date(t).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+ $('wins').innerHTML=S.wins.map(w=>`<li><b>${esc(w.n)}</b><strong>+${tl(w.a)}</strong><small>${Number(w.g)}. oyun, ${esc(w.p)}, ${hm(w.t)}</small></li>`).join('')||'<li class="none">İlk çinkoyu yapan buraya yazılır.</li>';
+ $('log').innerHTML=S.log.map(w=>`<li><b>${esc(w.n)}</b><strong>${w.a>0?'+':''}${tl(w.a)}</strong><small>${esc(w.w)}, ${hm(w.t)}, kalan ${tl(w.b)}</small></li>`).join('')||'<li class="none">Henüz para hareketi yok.</li>';
+}
+$('main').onclick=()=>{const g=S.game;if(!g)start();else if(g.done)act(()=>{S.game=null});else draw()};
+$('auto').onclick=()=>timer?stopAuto():(draw(),S.game&&!S.game.done&&startAuto());
+$('speed').onchange=()=>timer&&startAuto();
+$('undo').onclick=()=>{stopAuto();if(!undo.length)return;S=undo.pop();S.rev=uid();dirty=true;say('Son işlem geri alındı.',3000);render();flush()};
+$('voice').onclick=()=>{voice=!voice;$('voice').textContent='Sesli oku: '+(voice?'açık':'kapalı');$('voice').setAttribute('aria-pressed',voice);speak('Ses açık')};
+$('cancel').onclick=()=>{stopAuto();ask('<h2>Oyun iptal edilsin mi?</h2><p>Kart paraları iade edilir, bu oyunda verilen ödüller geri alınır.</p>','İptal et',()=>act(()=>{const g=S.game,d={};g.buys.forEach(x=>d[x.id]=x.a);g.won.forEach(w=>w&&w.forEach(x=>d[x.id]-=x.a));
+ for(const id in d)if(d[id])pay(who(id),d[id],S.no+'. oyun iptal');S.wins=S.wins.filter(w=>w.g!==S.no);S.no--;S.game=null}))};
+$('reset').onclick=()=>{stopAuto();ask('<h2>Her şey silinsin mi?</h2><p>Oyuncular, bakiyeler, kazananlar ve hareketler silinir.</p>','Hepsini sil',()=>act(()=>{const s=S.set;S=fresh();S.set=s}))};
+for(const k of['mode','price','start','s0','s1'])$(k).onchange=e=>{const v=e.target.value;act(()=>{
+ if(k==='mode')S.set.mode=v;else{const n=Math.max(0,Math.floor(+v||0));S.set[k]=n;if(S.set.s0+S.set.s1>100){say('Çinko yüzdeleri toplamı 100’ü geçemez.');e.target.blur();return false}}})};
+$('addf').onsubmit=e=>{e.preventDefault();if(!ready)return;const n=$('name').value.trim();if(!n)return;if(S.players.some(p=>p.name.toLocaleLowerCase('tr')===n.toLocaleLowerCase('tr'))){say('Bu adda bir oyuncu zaten var.');return}
+ act(()=>{const p={id:uid(),name:n,bal:0,k:1};S.players.push(p);pay(p,S.set.start,'Başlangıç parası')});$('name').value='';$('name').focus()};
+$('players').onclick=e=>{const b=e.target.closest('button');if(!b||!ready)return;if(b.dataset.ed)editPlayer(b.dataset.ed);else act(()=>{const p=who(b.dataset.id),k=p.k+ +b.dataset.k;if(k<0||k>6)return false;p.k=k})};
+$('prizes').onclick=e=>{const i=e.target.dataset.aw;if(i!=null)askAward(+i)};
+$('filter').onchange=e=>{filter=e.target.value;render()};
+$('copy').onclick=async()=>{const t='Yılbaşı tombalası\n\nCüzdanlar\n'+[...S.players].sort((a,b)=>b.bal-a.bal).map(p=>p.name+': '+tl(p.bal)).join('\n')+'\n\nKazananlar\n'+(S.wins.map(w=>`${w.g}. oyun, ${w.p}: ${w.n} +${tl(w.a)}`).join('\n')||'-');
+ try{await navigator.clipboard.writeText(t);say('Liste kopyalandı.',3000)}catch(e){ask(`<h2>Listeyi seçip kopyala</h2><textarea rows="10" style="font:inherit">${esc(t)}</textarea>`,'Tamam',()=>{})}};
+const hot=window.claude?.hot,boot=d=>{$('name').value=d?.name||'';filter=d?.filter||'';render();connect()};
+hot?.snapshot?.(()=>({name:$('name').value,filter}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script></body></html>
